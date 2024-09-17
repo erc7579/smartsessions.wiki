@@ -14,12 +14,12 @@ Smart Sessions ships equipped with submodules that unlock the vast majority of e
 
 Permission consists of:
 
-- ISessionValidator: performs signature verification. [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#isessionvalidator).
+- ISessionValidator: performs signature verification. [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#isessionvalidator).
 - Policies: introduce limitations (i.e. when the permission is valid and what is it allowed to do)
     - ERC-4337 Policies
-        - UserOp Policies: enforce limitations that are going to be applied to all userOps (i.e. the general Permissions expiry timeframe). [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#ipolicies).
-        - Action Policies: enforce limitations that apply based on a specific action that UserOp is executing. [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#actions-and-action-policies)
-    - ERC-1271 Policies: scope the verification of ERC-1271 signatures. [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#erc-1271-policies)
+        - UserOp Policies: enforce limitations that are going to be applied to all userOps (i.e. the general Permissions expiry timeframe). [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#ipolicies).
+        - Action Policies: enforce limitations that apply based on a specific action that UserOp is executing. [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#actions-and-action-policies).
+    - ERC-1271 Policies: scope the verification of ERC-1271 signatures. [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#erc-1271-policies).
 
 ## Smart Session validation flow
 
