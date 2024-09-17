@@ -76,12 +76,17 @@ Examples of Action policies are:
 
 ## ERC-1271 Policies
 
-Can scope the validation of ERC-1271 signatures. Since isValidSignature calls are not allowed to modify the Smart Account state, the ERC-1271 Policies currently have a very limited range of limitations they can apply. This however may change in the future when a sustainable way of passing not only signed hash, but more info on signed data can be passed to the signature validation method of an IPolicy.
+Those policies scope the validation of ERC-1271 signatures. Since isValidSignature calls are not allowed to modify the Smart Account state, the ERC-1271 Policies currently have a very limited range of limitations they can apply.
 
 Examples of ERC-1271 policies are:
 
 - TimeFrame Policy: sets the timeframe when a given signer’s ERC-1271 signatures can be validated
 - Sender Policy: defines what protocol may request ERC-1271 signature verification for a given signer
+
+### ERC-7739
+Smart Sessions module utilises ERC-7739 to allow for readable and secure hashes for ERC-1271 signatures.
+As per ERC-7739, some extra data is passed in the signature argument of isValidSignature method. This data includes the notation of an EIP-712 data struct that was signed.
+Smart Sessions module applies more rules based on this notation: allowed types of content are stored per PermissionId. If other content was signed, the validation will fail. That allows to limit the scope of what actions are allowed to be validated through ERC-1271 within the scope of a given permission.
 
 ## Enable Mode
 
