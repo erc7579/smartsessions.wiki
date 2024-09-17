@@ -74,6 +74,8 @@ Examples of Action policies are:
 
 ### Fallback Action Policies
 
+~~~===== (TBD) ======~~~
+
 ## ERC-1271 Policies
 
 Those policies scope the validation of ERC-1271 signatures. Smart Sessions has a powerful feature of allowing Sessions Keys to sign not only the ERC-4337 User Operations, but also 
@@ -105,6 +107,9 @@ Enable mode significantly improves UX for Session Keys, by reducing the number o
 Note, that Enable Mode is not available when using permissions through `isValidSignature`, for it is not allowed to modify state in ERC-1271 flow.
 
 ## Multichain Enable Mode signatures
+To further improve UX and devX, Smart Sessions Enable Mode is multichain. 
+Imagine user comes to some dApp, for example, some AI trading agent app, for the first time. dApp need to obtain permission from user's Smart Account to perform trades even when user is offline. Imagine, those trades should happen on several DEXes on various chains. Instead of bothering user with signing N Enable objects for N chains, with Smart Sessions dApp can only request one signature over a transparent EIP-712  object including details of the sessions(s) and a list of chains. Thus, dApp can use same signature to enable permissions for user's SA on any of the signed chains. 
+This also allows parameters permissions (sessions) to vary form chain to chain, for example some ERC-20 token transfer limits can be different for permissions enabled on different chains.
 
 # Special Cases
 
