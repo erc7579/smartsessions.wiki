@@ -74,7 +74,7 @@ Examples of Action policies are:
 
 ### Fallback Action Policies
 
-~~~===== (TBD) ======~~~
+(TBD)
 
 ## ERC-1271 Policies
 
