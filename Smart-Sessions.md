@@ -23,7 +23,7 @@ Permission consists of:
 
 ## Smart Session validation flow
 
-// diagram
+![Permission Use flow](https://file.notion.so/f/f/25dc957f-e7fd-41fb-a6a6-55939771f1ed/cfa579fa-8cf7-4127-8382-2426e9f35c33/Screenshot_2024-09-17_at_14.05.04.png?table=block&id=4d879b83-d2ef-4c56-b0a3-f6df8f3ab8cd&spaceId=25dc957f-e7fd-41fb-a6a6-55939771f1ed&expirationTimestamp=1726704000000&signature=xfDo18Ab-l3Dk7vCh6tCAYe8vpAph_a4_Q_pF0Z5tSs&downloadName=Screenshot+2024-09-17+at+14.05.04.png)
 
 # PermissionId
 PermissionId acts as a main identifier for permission. You can think of PermissionId as of username in *nix operation systems. In *nix systems every user comes with a strict set of access rules, the same applies to PermissionId’s. Permission configuration is stored per PermissionId. So every PermissionId has its own set of what it is capable of signing and executing on behalf of a given Smart Account. Different Smart Accounts can empower the same PermissionId with different permissions (sets of policies + configurations) in the same way as the same user can have different rights on different *nix machines.
@@ -91,6 +91,8 @@ Since isValidSignature calls are not allowed to modify the Smart Account state, 
 Smart Sessions module utilises ERC-7739 to allow for readable and secure hashes for ERC-1271 signatures.
 As per ERC-7739, some extra data is passed in the signature argument of isValidSignature method. This data includes the notation of an EIP-712 data struct that was signed.
 Smart Sessions module applies more rules based on this notation: allowed types of content are stored per PermissionId. If other content was signed, the validation will fail. That allows to limit the scope of what actions are allowed to be validated through ERC-1271 within the scope of a given permission. It prevents session keys from having too much power. Without this feature, any session key could have been able to sign any kinds of EIP-712 data structs, from Permit2's to off-chain orders.
+
+![ERC-1271 Validation Flow](https://file.notion.so/f/f/25dc957f-e7fd-41fb-a6a6-55939771f1ed/f6f6a48f-0c85-47dc-a2dc-af55f9c651f0/Screenshot_2024-09-17_at_15.16.44.png?table=block&id=ab74f59b-af8d-4ffc-b822-69e949b9f48e&spaceId=25dc957f-e7fd-41fb-a6a6-55939771f1ed&expirationTimestamp=1726704000000&signature=wjeBjkQKpSYEkCmqdO4W4WCXRaPY-zEjqmGn1O0DQQg&downloadName=smart-sessions-erc1271validation-flow.png)
 
 ## Enable Mode
 
