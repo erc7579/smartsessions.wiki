@@ -92,7 +92,7 @@ Smart Sessions module utilises ERC-7739 to allow for readable and secure hashes 
 As per ERC-7739, some extra data is passed in the signature argument of isValidSignature method. This data includes the notation of an EIP-712 data struct that was signed.
 Smart Sessions module applies more rules based on this notation: allowed types of content are stored per PermissionId. If other content was signed, the validation will fail. That allows to limit the scope of what actions are allowed to be validated through ERC-1271 within the scope of a given permission. It prevents session keys from having too much power. Without this feature, any session key could have been able to sign any kinds of EIP-712 data structs, from Permit2's to off-chain orders.
 
-![ERC-1271 Validation Flow](https://file.notion.so/f/f/25dc957f-e7fd-41fb-a6a6-55939771f1ed/f6f6a48f-0c85-47dc-a2dc-af55f9c651f0/Screenshot_2024-09-17_at_15.16.44.png?table=block&id=ab74f59b-af8d-4ffc-b822-69e949b9f48e&spaceId=25dc957f-e7fd-41fb-a6a6-55939771f1ed&expirationTimestamp=1726704000000&signature=wjeBjkQKpSYEkCmqdO4W4WCXRaPY-zEjqmGn1O0DQQg&downloadName=smart-sessions-erc1271validation-flow.png)
+![ERC-1271 Validation Flow](https://i.ibb.co/Ryb07fz/Screenshot-2024-09-17-at-15-16-44.png)
 
 ## Enable Mode
 
