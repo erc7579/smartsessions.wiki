@@ -14,17 +14,16 @@ Smart Sessions ships equipped with submodules that unlock the vast majority of e
 
 Permission consists of:
 
-- ISessionValidator: performs signature verification. [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#isessionvalidator).
+- ISessionValidator: performs signature verification. [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#isessionvalidator).
 - Policies: introduce limitations (i.e. when the permission is valid and what is it allowed to do)
     - ERC-4337 Policies
-        - UserOp Policies: enforce limitations that are going to be applied to all userOps (i.e. the general Permissions expiry timeframe). [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#ipolicies).
-        - Action Policies: enforce limitations that apply based on a specific action that UserOp is executing. [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#actions-and-action-policies)
-    - ERC-1271 Policies: scope the verification of ERC-1271 signatures. [More info.](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#erc-1271-policies)
+        - UserOp Policies: enforce limitations that are going to be applied to all userOps (i.e. the general Permissions expiry timeframe). [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#ipolicies).
+        - Action Policies: enforce limitations that apply based on a specific action that UserOp is executing. [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#actions-and-action-policies).
+    - ERC-1271 Policies: scope the verification of ERC-1271 signatures. [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#erc-1271-policies).
 
 ## Smart Session validation flow
 
-### Use Permission Flow
-
+![Permission Use flow](https://github.com/erc7579/smartsessions/blob/cantina-spearbit-remediated/docs/imgs/smart-sessions-use-flow.png)
 
 # PermissionId
 PermissionId acts as a main identifier for permission. You can think of PermissionId as of username in *nix operation systems. In *nix systems every user comes with a strict set of access rules, the same applies to PermissionId’s. Permission configuration is stored per PermissionId. So every PermissionId has its own set of what it is capable of signing and executing on behalf of a given Smart Account. Different Smart Accounts can empower the same PermissionId with different permissions (sets of policies + configurations) in the same way as the same user can have different rights on different *nix machines.
@@ -75,30 +74,44 @@ Examples of Action policies are:
 
 ### Fallback Action Policies
 
+(TBD)
+
 ## ERC-1271 Policies
 
-Can scope the validation of ERC-1271 signatures. Since isValidSignature calls are not allowed to modify the Smart Account state, the ERC-1271 Policies currently have a very limited range of limitations they can apply. This however may change in the future when a sustainable way of passing not only signed hash, but more info on signed data can be passed to the signature validation method of an IPolicy.
+Those policies scope the validation of ERC-1271 signatures. Smart Sessions has a powerful feature of allowing Sessions Keys to sign not only the ERC-4337 User Operations, but also 
 
 Examples of ERC-1271 policies are:
 
 - TimeFrame Policy: sets the timeframe when a given signer’s ERC-1271 signatures can be validated
 - Sender Policy: defines what protocol may request ERC-1271 signature verification for a given signer
 
+Since isValidSignature calls are not allowed to modify the Smart Account state, the ERC-1271 Policies currently have a very limited range of limitations they can apply.
+
+### ERC-7739
+Smart Sessions module utilises ERC-7739 to allow for readable and secure hashes for ERC-1271 signatures.
+As per ERC-7739, some extra data is passed in the signature argument of isValidSignature method. This data includes the notation of an EIP-712 data struct that was signed.
+Smart Sessions module applies more rules based on this notation: allowed types of content are stored per PermissionId. If other content was signed, the validation will fail. That allows to limit the scope of what actions are allowed to be validated through ERC-1271 within the scope of a given permission. It prevents session keys from having too much power. Without this feature, any session key could have been able to sign any kinds of EIP-712 data structs, from Permit2's to off-chain orders.
+
+![ERC-1271 Validation Flow](https://github.com/erc7579/smartsessions/blob/cantina-spearbit-remediated/docs/imgs/smart-sessions-erc1271-flow.png)
+
 ## Enable Mode
 
-There are many cases, and ERC-7715 flow is one of them, when dApp may need to enable the Permission inside the same User Operation when the Permission is leveraged. Even when this is not a must, it is still a feature that increases efficiency by packing two actions into the same User Operation, minimizing the ERC-4337 gas overhead.
+There are many cases, and ERC-7715 flow is one of them, when dApp may need to enable the Permission inside the same User Operation when the Permission is leveraged. Even when this is not a must, it is still a feature that increases efficiency by packing two actions into the same User Operation, minimising the ERC-4337 gas overhead.
 
-![Smart Sessions Enable Mode](https://github.com/erc7579/smartsessions/blob/img/add-enable-mode-image/docs/imgs/smart-sessions-enable-mode.png)
+That’s where Smart Sessions Enable Mode comes into play. It allows including the Permission (Session) Enable object into the UserOperation.signature field. This object is used to enable the permission before validating the UserOp signed by a signer empowered by this exact Permission.
 
-That’s where Smart Sessions Enable Mode comes into play. It allows the inclusion of the Permission (Session) Enable object into the UserOperation which is used to enable the permission before validating the UserOp signed by a signer from this exact Permission.
+Permission Enable object contains the Session itself and the signature over the EIP-712 digest. This signature should be valid when verified via the `SmartAccount.isValidSignature` method. So it should be signed by an owner of a given SA or by a user with appropriate rights to enable permissions. Note, that for security reasons it is currently not possible to validate the Smart Sessions Enable Mode signature through `SmartSessions.isValidSignatureWithSender` method. Thus permissions are not able to validate adding of other permissions to Smart Session module's storage.
 
-This Permission Enable object contains the Permission itself and the signature over the EIP-712 digest. This signature should be valid when verified via the SmartAccount's isValidSignature method. So it should be signed by an owner of a given SA or by a user with appropriate rights to enable permissions.
-
-This signature will be verified, and in case the verification succeeds, the Smart Sessions module will enable the Permission before validating the User Operation signed by the signer from this Permission.
+This signature over EIP-712 digest of a Permission Enable object will be verified, and in case the verification succeeds, the Smart Sessions module will enable the Permission before validating the User Operation signed by the signer from this Permission.
 
 Enable mode significantly improves UX for Session Keys, by reducing the number of UserOps => reducing the cost and latency for executing actions scoped by those Sessions.
 
-Note, that Enable Mode doesn’t work for ERC-1271 sigs validation, as it is not allowed to modify state in ERC-1271 flow.
+Note, that Enable Mode is not available when using permissions through `isValidSignature`, for it is not allowed to modify state in ERC-1271 flow.
+
+## Multichain Enable Mode signatures
+To further improve UX and devX, Smart Sessions Enable Mode is multichain. 
+Imagine user comes to some dApp, for example, some AI trading agent app, for the first time. dApp need to obtain permission from user's Smart Account to perform trades even when user is offline. Imagine, those trades should happen on several DEXes on various chains. Instead of bothering user with signing N Enable objects for N chains, with Smart Sessions dApp can only request one signature over a transparent EIP-712  object including details of the sessions(s) and a list of chains. Thus, dApp can use same signature to enable permissions for user's SA on any of the signed chains. 
+This also allows parameters permissions (sessions) to vary form chain to chain, for example some ERC-20 token transfer limits can be different for permissions enabled on different chains.
 
 # Special Cases
 
