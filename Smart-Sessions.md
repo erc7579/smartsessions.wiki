@@ -75,7 +75,7 @@ Examples of Action policies are:
 ### Fallback Action Policies
 Fallback action policies are a special set of policies which are applied if there are no policies configured for a given actionId.
 This unlocks several interesting use cases, such as: 
-- Sudo Permissions. More info.
+- Sudo Permissions. [More info](https://github.com/erc7579/smartsessions/wiki/Smart-Sessions#sudo-permissions).
 - Bulk actions processing
 - Blacklist actions: allow everything but the actions from the list
 - And others
@@ -133,7 +133,8 @@ Such a permission pattern can be implemented with Smart Sessions by carefully co
 
 ## Sudo permissions
 
-Even ownership can be configured via Smart Sessions by using the appropriate ISessionValidator and no policies. So this given signer can do anything on behalf of a Smart Account.
+Sudo Permissions (ownership) can be configured via Smart Sessions by using the appropriate ISessionValidator and special policies configuration. 
+How to configure policies for a sudo permission: set 0 userOp policies, then configure 0 actionIds, and set YesPolicy (all approving) as an only fallback policy. In this case any action will fallback to fallback policies list, which only contains all-approving Yes Policy.
+Thus a given signer can do anything on behalf of a Smart Account.
 
-This pattern unlocks many opportunities, such as turning a Smart Account into a Multisig by configuring some Multisig Signer and no policies.
-: set YesPolicy (all approving) as a fallback policy and configure no actionIds. Thus, any action will fallback to 
+This pattern unlocks many opportunities, such as turning a Smart Account into a Multisig by configuring a Multisig Signer and an above pattern for policies.
