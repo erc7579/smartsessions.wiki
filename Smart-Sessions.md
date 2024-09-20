@@ -73,8 +73,12 @@ Examples of Action policies are:
 - Simple Counter Policy: how many times given action can be executed in all the user operations signed by a signer
 
 ### Fallback Action Policies
-
-(TBD)
+Fallback action policies are a special set of policies which are applied if there are no policies configured for a given actionId.
+This unlocks several interesting use cases, such as: 
+- Sudo Permissions. More info.
+- Bulk actions processing
+- Blacklist actions: allow everything but the actions from the list
+- And others
 
 ## ERC-1271 Policies
 
@@ -132,3 +136,4 @@ Such a permission pattern can be implemented with Smart Sessions by carefully co
 Even ownership can be configured via Smart Sessions by using the appropriate ISessionValidator and no policies. So this given signer can do anything on behalf of a Smart Account.
 
 This pattern unlocks many opportunities, such as turning a Smart Account into a Multisig by configuring some Multisig Signer and no policies.
+: set YesPolicy (all approving) as a fallback policy and configure no actionIds. Thus, any action will fallback to 
