@@ -104,7 +104,7 @@ There are many cases, and ERC-7715 flow is one of them, when dApp may need to en
 
 That’s where Smart Sessions Enable Mode comes into play. It allows including the Permission (Session) Enable object into the UserOperation.signature field. This object is used to enable the permission before validating the UserOp signed by a signer empowered by this exact Permission.
 
-![Smart Sessions Enable Mode](https://github.com/erc7579/smartsessions/blob/img/add-enable-mode-image/docs/imgs/smart-sessions-enable-mode.png)
+![Smart Sessions Enable Mode](https://github.com/erc7579/smartsessions/blob/cantina-spearbit-remediated/docs/imgs/smart-sessions-enable-mode.png)
 
 Permission Enable object contains the Session itself and the signature over the EIP-712 digest. This signature should be valid when verified via the `SmartAccount.isValidSignature` method. So it should be signed by an owner of a given SA or by a user with appropriate rights to enable permissions. Note, that for security reasons it is currently not possible to validate the Smart Sessions Enable Mode signature through `SmartSessions.isValidSignatureWithSender` method. Thus permissions are not able to validate adding of other permissions to Smart Session module's storage.
 
