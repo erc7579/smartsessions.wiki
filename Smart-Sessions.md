@@ -40,6 +40,8 @@ ISessionValidators are just algorithms. So they are stateless and they expect th
 
 This allows ISessionValidator submodules to be reusable across ERC-7579 ecosystem and even work as a standalone ERC-7579 module for Smart Accounts that choose to support them by storing configs in their storage.
 
+Note: Since ISessionValidators are stateless, data is stored in the Smart Sessions storage, and Smart Sessions can not perform any check on this data when enabling the ISessionValidator as it is unaware of its logic. Thus ISessionValidators SHOULD always perform data integrity checks (for example, owner address is not address(0)).
+
 # IPolicies
 
 IPolicy is a submodule that enforces restrictions on what kind of ERC-4337 UserOps or ERC-1271 data can be signed by a signer and when such signatures are valid.
